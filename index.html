@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nexus Tag Centeral</title>
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    color: white;
+    overflow: hidden;
+}
+
+/* ===== AURORA BACKGROUND ===== */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1920&q=80");
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.6) saturate(1.4);
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top, rgba(0,255,200,0.15), transparent 60%),
+                radial-gradient(circle at bottom, rgba(140,0,255,0.15), transparent 60%);
+    z-index: -1;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+}
+
+nav button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+/* ===== CONTENT ===== */
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 80px;
+}
+
+.card {
+    background: rgba(0,0,0,0.5);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 700px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+p {
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* hidden sections */
+.section {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <button onclick="showTab('home')">Home</button>
+    <button onclick="showTab('privacy')">Privacy Policy</button>
+    <button onclick="showTab('terms')">Terms of Service</button>
+    <button onclick="showTab('copyright')">Copyright</button>
+</nav>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <!-- HOME -->
+    <div id="home" class="section active">
+        <div class="card">
+            <h1>WELCOME!</h1>
+            <h2>Home</h2>
+            <p>
+                Welcome to Nexus Tag Centeral. This is the official hub for information,
+                policies, and updates. Use the tabs above to navigate through the site.
+            </p>
+        </div>
+    </div>
+
+    <!-- PRIVACY -->
+    <div id="privacy" class="section">
+        <div class="card">
+            <h1>Privacy Policy</h1>
+            <p>
+                We respect your privacy. Nexus Tag Centeral does not sell, share,
+                or distribute personal user data. Any data collected is used only
+                for improving user experience and site functionality.
+            </p>
+        </div>
+    </div>
+
+    <!-- TERMS -->
+    <div id="terms" class="section">
+        <div class="card">
+            <h1>Terms of Service</h1>
+            <p>
+                By using Nexus Tag Centeral, you agree to use the site responsibly.
+                You may not attempt to exploit, damage, or disrupt the website or its services.
+                We reserve the right to update these terms at any time.
+            </p>
+        </div>
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div id="copyright" class="section">
+        <div class="card">
+            <h1>Copyright</h1>
+            <p>
+                © 2026 Nexus Voids. All rights reserved.<br><br>
+                Nexus Tag Centeral and all related branding, assets, and content
+                are protected under copyright law.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showTab(tabId) {
+    const sections = document.querySelectorAll(".section");
+    sections.forEach(sec => sec.classList.remove("active"));
+
+    document.getElementById(tabId).classList.add("active");
+}
+</script>
+
+</body>
+</html>
